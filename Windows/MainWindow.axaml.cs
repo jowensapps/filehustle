@@ -61,7 +61,12 @@ public partial class MainWindow : Window
         PeersList.ItemsSource = PeerDiscovery.Peers;
         HistoryList.ItemsSource = TransferHistoryStore.Entries;
 
-        PeerDiscovery.Peers.CollectionChanged += (_, _) => NoPeersText.IsVisible = PeerDiscovery.Peers.Count == 0;
+        PeerDiscovery.Peers.CollectionChanged += (_, _) =>
+        {
+            var none = PeerDiscovery.Peers.Count == 0;
+            NoPeersText.IsVisible = none;
+            FirewallHintText.IsVisible = none;
+        };
         TransferHistoryStore.Entries.CollectionChanged += (_, _) => NoHistoryText.IsVisible = TransferHistoryStore.Entries.Count == 0;
 
         TransferServer.IncomingRequestChanged += OnIncomingRequestChanged;

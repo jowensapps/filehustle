@@ -50,6 +50,8 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+                <TextBlock x:Name="FirewallHintText" Text="Not showing up on other devices? Check your firewall or antivirus (e.g. Avast, Norton) and allow FileHustle."
+                           FontSize="11" Opacity="0.5" TextWrapping="Wrap" Margin="0,6,0,0"/>
 
                 <TextBlock Text="Recent Transfers" FontWeight="SemiBold" Opacity="0.7" Margin="0,20,0,0"/>
                 <TextBlock x:Name="NoHistoryText" Text="No transfers yet" Opacity="0.6" Margin="0,4"/>
